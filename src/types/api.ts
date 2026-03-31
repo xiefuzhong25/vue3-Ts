@@ -18,3 +18,12 @@ export interface DemoUser {
   nickname: string
   mobile: string
 }
+
+export interface LoginPayload {
+  account: string
+  password: string
+}
+
+export interface LoginResult {
+  token: string
+}

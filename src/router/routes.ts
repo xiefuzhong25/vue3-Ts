@@ -9,4 +9,12 @@ export const routes: RouteRecordRaw[] = [
       title: '模板首页',
     },
   },
+  {
+    path: '/login',
+    name: 'login',
+    component: () => import('@/views/login/index.vue'),
+    meta: {
+      title: '登录',
+    },
+  },
 ]
