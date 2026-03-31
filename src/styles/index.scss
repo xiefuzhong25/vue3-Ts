@@ -1,15 +1,23 @@
 :root {
   font-family:
+    'Bahnschrift',
     'PingFang SC',
     'Hiragino Sans GB',
     'Microsoft YaHei',
     sans-serif;
-  color: #0f172a;
-  background-color: #eef4f5;
+  color: #eef2ff;
+  background: #0a1220;
   font-synthesis: none;
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+  --app-bg: #0a1220;
+  --app-card: rgba(255, 255, 255, 0.04);
+  --app-text: #f8fafc;
+  --app-muted: rgba(219, 226, 237, 0.68);
+  --app-accent: #ff7a00;
+  --app-accent-soft: #ffd166;
+  --app-success: #00c48c;
 }
 
 * {
@@ -26,12 +34,19 @@ body,
 
 body {
   min-width: 320px;
+  background:
+    radial-gradient(circle at top, rgba(255, 122, 0, 0.12), transparent 24%),
+    linear-gradient(180deg, #09111f 0%, #111a2f 52%, #0a1220 100%);
 }
 
 button,
 input,
 textarea {
   font: inherit;
+}
+
+button {
+  cursor: pointer;
 }
 
 a {

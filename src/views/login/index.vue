@@ -1,16 +1,32 @@
 <template>
-  <main class="page">
+  <main class="login-page">
+    <section class="brand-block">
+      <p class="brand-block__eyebrow">
+        MOVE DAILY
+      </p>
+      <h1 class="brand-block__title">
+        Push your body.
+        <br>
+        Own your rhythm.
+      </h1>
+      <p class="brand-block__desc">
+        登录后查看你的训练节奏、恢复状态和个人中心。
+      </p>
+      <div class="brand-block__track">
+        <span>5.2 km</span>
+        <span>148 bpm</span>
+        <span>42 min</span>
+      </div>
+    </section>
+
     <section class="panel">
       <header class="panel__header">
         <p class="panel__eyebrow">
-          Welcome back
+          SPORT APP LOGIN
         </p>
-        <h1 class="panel__title">
+        <h2 class="panel__title">
           账号密码登录
-        </h1>
-        <p class="panel__desc">
-          请输入账号与密码完成登录（当前为前端模拟登录，后续可对接 /api）。
-        </p>
+        </h2>
       </header>
 
       <form
@@ -38,7 +54,7 @@
             class="field__input"
             type="password"
             autocomplete="current-password"
-            enterkeyhint="done"
+            enterkeyhint="go"
             placeholder="请输入密码"
             :disabled="auth.loading"
             @keydown.enter.prevent="handleSubmit"
@@ -58,11 +74,11 @@
           type="submit"
           :disabled="auth.loading"
         >
-          {{ auth.loading ? '登录中...' : '登录' }}
+          {{ auth.loading ? '登录中...' : '进入训练空间' }}
         </button>
 
         <p class="tip">
-          提示: 账号至少 3 位，密码至少 6 位。
+          当前为前端模拟登录：账号至少 3 位，密码至少 6 位。
         </p>
       </form>
     </section>
@@ -71,10 +87,11 @@
 
 <script setup lang="ts">
 import { reactive, ref } from 'vue'
-import { useRouter } from 'vue-router'
+import { useRoute, useRouter } from 'vue-router'
 
 import { useAuthStore } from '@/stores/auth'
 
+const route = useRoute()
 const router = useRouter()
 const auth = useAuthStore()
 
@@ -94,7 +111,8 @@ const handleSubmit = async () => {
       password: form.password,
     })
 
-    await router.replace('/')
+    const redirect = typeof route.query.redirect === 'string' ? route.query.redirect : '/'
+    await router.replace(redirect)
   } catch (error) {
     errorText.value = error instanceof Error ? error.message : '登录失败'
   }
@@ -102,53 +120,88 @@ const handleSubmit = async () => {
 </script>
 
 <style scoped lang="scss">
-.page {
+.login-page {
   min-height: 100vh;
   display: grid;
-  place-items: center;
-  padding: 28px 18px 44px;
+  align-content: center;
+  gap: 18px;
+  padding: 24px 18px 36px;
+}
+
+.brand-block,
+.panel {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 28px;
+  backdrop-filter: blur(18px);
+}
+
+.brand-block {
+  padding: 28px 22px;
+  background:
+    radial-gradient(circle at top right, rgba(255, 122, 0, 0.38), transparent 38%),
+    linear-gradient(160deg, rgba(255, 255, 255, 0.08), rgba(255, 255, 255, 0.02));
+  animation: rise 480ms ease;
+}
+
+.brand-block__eyebrow,
+.panel__eyebrow {
+  margin: 0;
+  font-size: 11px;
+  letter-spacing: 2px;
+  color: rgba(255, 255, 255, 0.62);
+}
+
+.brand-block__title {
+  margin: 16px 0 0;
+  font-size: 32px;
+  line-height: 1.02;
+  color: #fff4ea;
+}
+
+.brand-block__desc {
+  max-width: 270px;
+  margin: 14px 0 0;
+  font-size: 14px;
+  line-height: 1.7;
+  color: rgba(239, 242, 248, 0.78);
+}
+
+.brand-block__track {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-top: 18px;
+}
+
+.brand-block__track span {
+  padding: 8px 12px;
+  border-radius: 999px;
+  font-size: 12px;
+  color: #fff;
+  background: rgba(255, 255, 255, 0.08);
 }
 
 .panel {
-  width: 100%;
-  max-width: 420px;
   padding: 22px 18px 18px;
-  border-radius: 22px;
-  background: rgba(255, 255, 255, 0.92);
-  box-shadow: 0 18px 42px rgba(15, 23, 42, 0.12);
-  backdrop-filter: blur(10px);
+  background: rgba(7, 12, 22, 0.72);
+  animation: rise 560ms ease;
 }
 
 .panel__header {
-  margin-bottom: 14px;
-}
-
-.panel__eyebrow {
-  margin: 0 0 8px;
-  font-size: 12px;
-  letter-spacing: 1.6px;
-  text-transform: uppercase;
-  color: rgba(15, 118, 110, 0.84);
+  margin-bottom: 18px;
 }
 
 .panel__title {
-  margin: 0;
-  font-size: 24px;
-  line-height: 1.2;
-  color: #0f172a;
-}
-
-.panel__desc {
   margin: 10px 0 0;
-  font-size: 13px;
-  line-height: 1.7;
-  color: #475569;
+  font-size: 24px;
+  color: #ffffff;
 }
 
 .form {
   display: grid;
   gap: 12px;
-  margin-top: 16px;
 }
 
 .field {
@@ -158,26 +211,26 @@ const handleSubmit = async () => {
 
 .field__label {
   font-size: 13px;
-  color: #0f172a;
+  color: rgba(225, 231, 241, 0.9);
 }
 
 .field__input {
-  height: 44px;
+  height: 48px;
   padding: 0 14px;
-  border-radius: 14px;
-  border: 1px solid rgba(15, 23, 42, 0.12);
-  background: rgba(248, 250, 252, 0.9);
-  color: #0f172a;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 16px;
+  color: #fff;
+  background: rgba(255, 255, 255, 0.05);
   outline: none;
 }
 
-.field__input:focus {
-  border-color: rgba(15, 118, 110, 0.6);
-  box-shadow: 0 0 0 3px rgba(15, 118, 110, 0.12);
+.field__input::placeholder {
+  color: rgba(208, 215, 228, 0.38);
 }
 
-.field__input:disabled {
-  opacity: 0.7;
+.field__input:focus {
+  border-color: rgba(255, 122, 0, 0.7);
+  box-shadow: 0 0 0 4px rgba(255, 122, 0, 0.12);
 }
 
 .error {
@@ -185,28 +238,40 @@ const handleSubmit = async () => {
   padding: 10px 12px;
   border-radius: 14px;
   font-size: 13px;
-  color: #7f1d1d;
-  background: rgba(239, 68, 68, 0.1);
+  color: #ffd7d7;
+  background: rgba(239, 68, 68, 0.16);
 }
 
 .button {
-  height: 46px;
+  height: 50px;
   border: none;
   border-radius: 999px;
-  color: #fff;
+  color: #08111f;
   font-size: 15px;
-  background: #0f766e;
+  font-weight: 700;
+  background: linear-gradient(135deg, #ff7a00 0%, #ffd166 100%);
 }
 
 .button:disabled {
-  opacity: 0.6;
+  opacity: 0.62;
 }
 
 .tip {
-  margin: 4px 0 0;
+  margin: 2px 0 0;
   font-size: 12px;
   line-height: 1.6;
-  color: #64748b;
-  text-align: center;
+  color: rgba(216, 222, 235, 0.62);
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 </style>

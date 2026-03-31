@@ -31,10 +31,20 @@ export const useAuthStore = defineStore('auth', () => {
   const token = ref(getToken())
   const loading = ref(false)
 
+  const profile = ref({
+    name: 'Aiden Xu',
+    level: 'Urban Runner',
+    city: 'Shanghai',
+    weeklyMinutes: 286,
+    streakDays: 18,
+    calories: 3480,
+  })
+
   const isAuthed = computed(() => Boolean(token.value))
 
   const login = async (payload: LoginPayload) => {
     const error = validateLoginPayload(payload)
+
     if (error) {
       return Promise.reject(new Error(error))
     }
@@ -44,10 +54,13 @@ export const useAuthStore = defineStore('auth', () => {
     }
 
     loading.value = true
+
     try {
-      // Temporary mock login: later replace with `await loginApi(payload)`.
       const tempToken =
-        typeof crypto !== 'undefined' && 'randomUUID' in crypto ? crypto.randomUUID() : String(Date.now())
+        typeof crypto !== 'undefined' && 'randomUUID' in crypto
+          ? crypto.randomUUID()
+          : `${Date.now()}-${payload.account}`
+
       setToken(tempToken)
       token.value = tempToken
     } finally {
@@ -63,9 +76,9 @@ export const useAuthStore = defineStore('auth', () => {
   return {
     token,
     loading,
+    profile,
     isAuthed,
     login,
     logout,
   }
 })
-
